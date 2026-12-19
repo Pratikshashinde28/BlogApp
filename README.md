@@ -1,145 +1,336 @@
 # Blogs Application
 
-A full-stack blog application project based on the **Blogs Application Development** assignment. The goal is to let users create an account, log in, browse blog posts, and manage their own writing.
+A full-stack MERN Blog Application that allows users to register, log in, browse blog posts, create and manage their own posts, interact with other posts, and manage their profile.
 
-> **Project status:** This README documents the assignment requirements and a suggested development setup. Features listed below are requirements, not a verified statement that every feature has been implemented.
+## Project Overview
+
+The Blogs Application is developed using the MERN stack (MongoDB, Express.js, React.js, and Node.js). It provides a platform for users to manage blog content through a web-based interface and a backend REST API.
 
 ## Tech Stack
 
 | Layer | Technology |
 | --- | --- |
-| Frontend | React.js, HTML, CSS, Tailwind CSS |
+| Frontend | React.js, React Router, HTML, CSS |
+| Styling | Tailwind CSS |
 | Backend | Node.js, Express.js |
 | Database | MongoDB |
+| ODM | Mongoose |
+| API Communication | Axios |
+| Authentication | JSON Web Tokens (JWT) |
+| Password Security | bcrypt |
+| Version Control | Git and GitHub |
 
-## Required Features
-
-### Authentication and User Interface
-- User registration and login
-- Login screen
-- Register screen
-- All Blogs screen
-- Create Blog screen
-- Edit Blog screen
-
-### Blog Management
-- Create blog posts
-- Like or dislike blog posts
-- Edit or delete your own blog posts
-
-### Authorization and Session Management
-- Enforce ownership checks in the **backend**, not only in the UI
-- Display basic user information in a profile section
-- Allow users to log out and end their session securely
-
-## Suggested Project Structure
-
-The following is an **example only**. Adjust it to match the real repository:
+## Project Structure
 
 ```text
-blogs-application/
-├── frontend/           # React application
-├── backend/            # Express API
-├── README.md
-└── .gitignore
+BlogApp_Project/
+├── backend/
+│   ├── controllers/
+│   │   ├── authController.js
+│   │   └── blogController.js
+│   ├── middleware/
+│   │   └── authMiddleware.js
+│   ├── models/
+│   │   ├── Blog.js
+│   │   ├── Profile.js
+│   │   └── User.js
+│   ├── routes/
+│   │   ├── authRoutes.js
+│   │   └── blogRoutes.js
+│   ├── utils/
+│   │   └── generateTokens.js
+│   ├── server.js
+│   └── package.json
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── api/
+│   │   │   └── api.js
+│   │   ├── components/
+│   │   │   ├── AddComment.js
+│   │   │   ├── BlogCard.js
+│   │   │   ├── Footer.js
+│   │   │   ├── Navbar.js
+│   │   │   └── ProtectedRoute.js
+│   │   ├── pages/
+│   │   │   ├── AllBlogs.js
+│   │   │   ├── Auth.js
+│   │   │   ├── CreateBlog.js
+│   │   │   ├── Dashboard.js
+│   │   │   ├── EditBlog.js
+│   │   │   ├── Login.js
+│   │   │   ├── Profile.js
+│   │   │   └── Register.js
+│   │   ├── App.js
+│   │   ├── App.css
+│   │   ├── index.css
+│   │   └── index.js
+│   └── package.json
+│
+├── documentation/
+│   └── code0-activity-1/
+│
+├── .gitignore
+└── README.md
 ```
+
+## Features
+
+### 1. Authentication and User Interface
+
+- User registration and login.
+- Login and registration screens.
+- All Blogs screen.
+- Create Blog screen.
+- Edit Blog screen.
+- Protected routes for authenticated users.
+
+### 2. Blog Management
+
+- Create blog posts.
+- View available blog posts.
+- Edit existing blog posts.
+- Delete blog posts.
+- Like and dislike blog posts.
+
+### 3. Authorization and Profile Management
+
+- JWT-based authentication.
+- Password hashing using bcrypt.
+- Backend authentication middleware.
+- Backend ownership checks for blog modifications.
+- User profile management.
+- Logout functionality.
+
+**Note:** The frontend and backend integration is still being reviewed. The listed functionality describes the application's implemented structure and intended behavior; each feature should be tested before being considered fully verified.
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js and npm
-- A MongoDB database (local or hosted)
-- Git (optional)
+Make sure the following are installed:
 
-### 1. Get the project
+- Node.js
+- npm
+- MongoDB (local installation or MongoDB Atlas)
+- Git
+- Visual Studio Code (recommended)
+
+### 1. Clone the Repository
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
-cd <YOUR_REPOSITORY_FOLDER>
+git clone https://github.com/Pratikshashinde28/BlogApp.git
+cd BlogApp
 ```
 
 Alternatively, open the existing project folder in VS Code.
 
-### 2. Install dependencies
+### 2. Install Backend Dependencies
 
-If your repository has separate `frontend` and `backend` folders containing `package.json` files:
+Open a terminal in the project root:
 
 ```bash
 cd backend
 npm install
 ```
 
-In a second terminal, from the project root:
+### 3. Install Frontend Dependencies
+
+Open a second terminal from the project root:
 
 ```bash
 cd frontend
 npm install
 ```
 
-### 3. Configure environment variables
+### 4. Configure Environment Variables
 
-If your backend requires environment variables, create its local `.env` file according to the code/configuration in the repository. Common **examples** are:
+Create a `.env` file inside the `backend` folder.
 
-```dotenv
+Add the environment variables required by your backend configuration.
+
+Example:
+
+```env
 PORT=5000
-MONGODB_URI=<YOUR_MONGODB_CONNECTION_STRING>
-JWT_SECRET=<YOUR_RANDOM_SECRET>
+MONGO_URI=your_mongodb_connection_string
 ```
 
-These names are **examples, not verified requirements** of this repository. Check the backend source for the actual names. Never commit a real `.env` file, database credentials, or secrets.
+**Important:**
+- Check the backend source code for the exact environment variable names.
+- Add any required JWT secrets according to the backend implementation.
+- Never upload `.env` files or secret credentials to GitHub.
+- Replace example values with your own configuration.
 
-### 4. Start the application
+### 5. Start the Backend Server
 
-Inspect each `package.json` file's `scripts` section to find the actual commands. For example, if `dev` scripts are defined:
-
-**Backend terminal** (inside `backend`):
+Open a terminal:
 
 ```bash
-npm run dev
+cd backend
+npm start
 ```
 
-**Frontend terminal** (inside `frontend`):
+The backend uses the start script defined in `backend/package.json`.
+
+### 6. Start the Frontend Application
+
+Open another terminal:
 
 ```bash
-npm run dev
+cd frontend
+npm start
 ```
 
-If your project uses different scripts or folder names, use those instead. The browser URL and API port depend on your local configuration.
+The React development server will start. The browser normally opens at:
+
+```text
+http://localhost:3000
+```
+
+The backend API is configured to use:
+
+```text
+http://localhost:5000/api
+```
+
+These URLs depend on your local configuration.
 
 ## Application Workflow
 
-1. A user registers or logs in.
-2. The user browses posts on the All Blogs page.
-3. The user creates a post and can interact with posts through likes or dislikes.
-4. The user can edit or delete only posts they own.
-5. The user can view their profile and log out.
+1. A new user registers an account.
+2. The user logs in to the application.
+3. The user browses available blog posts.
+4. Authenticated users can create blog posts.
+5. Users can interact with posts through likes and dislikes.
+6. Users can edit or delete their own blog posts, subject to backend authorization.
+7. Users can access their profile and log out.
 
-## Security Expectations
+## Backend API Structure
 
-- Validate inputs on the backend.
-- Authenticate requests before allowing protected actions.
-- Check post ownership in the backend before edit/delete operations.
-- Store passwords securely as hashes, never as plain text.
-- Keep database URLs, session keys, and other credentials out of Git.
+The backend exposes REST API routes under `/api`.
+
+### Authentication Routes
+
+Base URL: `/api/auth`
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| POST | `/register` | Register a new user |
+| POST | `/login` | Authenticate a user |
+| POST | `/profile` | Create or update profile-related data, depending on controller implementation |
+| POST | `/logout` | Log out a user |
+
+### Blog Routes
+
+Base URL: `/api/blogs`
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | `/` | Retrieve blog posts |
+| POST | `/` | Create a blog post |
+| PUT | `/:id` | Update a blog post |
+| PATCH | `/:id` | Partially update a blog post |
+| DELETE | `/:id` | Delete a blog post |
+| POST | `/:id/like` | Like a blog post |
+| POST | `/:id/dislike` | Dislike a blog post |
+
+Protected routes require authentication according to the backend route configuration.
+
+## Security Considerations
+
+- Passwords should be stored as secure hashes rather than plain text.
+- Protected API endpoints should validate authentication tokens.
+- Blog ownership should be checked on the backend before allowing edit or delete operations.
+- Database credentials and JWT secrets should remain in environment variables.
+- Sensitive configuration files must not be committed to GitHub.
 
 ## Testing Checklist
 
-- [ ] Registration works
-- [ ] Login works
-- [ ] All Blogs page displays posts
-- [ ] Create Blog works
-- [ ] Edit Blog works for the post owner
-- [ ] Delete works for the post owner
-- [ ] Edit/delete are blocked for other users by the backend
-- [ ] Like and dislike work
-- [ ] Profile displays basic account details
-- [ ] Logout ends the session
+The following checklist can be used to verify the application:
 
-## Notes
+- [ ] Backend connects successfully to MongoDB.
+- [ ] Frontend starts successfully.
+- [ ] User registration works.
+- [ ] User login works.
+- [ ] All Blogs page displays blog posts.
+- [ ] Create Blog functionality works.
+- [ ] Edit Blog functionality works.
+- [ ] Delete Blog functionality works.
+- [ ] Users cannot modify posts belonging to other users.
+- [ ] Like and dislike functionality works.
+- [ ] Profile information is displayed correctly.
+- [ ] Logout works correctly.
+- [ ] Invalid inputs are handled appropriately.
+- [ ] API errors are handled appropriately.
 
-The assignment specifies the technology choices and functional requirements but does **not** provide the exact directory structure, API endpoints, environment variable names, or installation scripts. Update this README after checking your actual project code.
+## AI-Assisted Development Documentation
 
-## Assignment Source
+This project uses Code0, a VS Code AI coding assistant, to support repository analysis, code understanding, debugging, and development activities.
 
-Prepared using the provided **Blogs Application Development** assignment PDF.
+AI-generated suggestions are treated as assistance rather than automatically accepted solutions. Relevant code and outputs are independently reviewed and tested before changes are considered complete.
+
+### Activity 1: Repository Architecture and Codebase Analysis
+
+**Objective:**
+
+Understand the existing MERN Blog Application, its project structure, major components, backend architecture, and frontend-backend communication before making code changes.
+
+**Tool Used:**
+
+- Visual Studio Code
+- Code0 Extension
+- OpenRouter AI Provider
+- Code-Zero Agent
+
+**Task Performed:**
+
+I used Code0 to analyze the existing Blog Application repository. I asked it to inspect the project structure and explain how the frontend and backend are organized and how the application works.
+
+**Key Findings:**
+
+1. **Frontend:** The application uses React and React Router to manage pages and navigation.
+2. **Backend:** The application uses Node.js and Express.js to provide REST API endpoints.
+3. **Database:** MongoDB is connected through Mongoose models.
+4. **Authentication:** The backend contains registration, login, password hashing, JWT authentication, and authentication middleware.
+5. **Blog functionality:** The backend contains operations for creating, retrieving, updating, deleting, liking, and disliking blog posts.
+6. **Frontend-backend integration:** The analysis identified potential inconsistencies between API-based communication and browser localStorage usage, including different token storage keys.
+
+**Independent Verification:**
+
+The Code0 analysis provides an initial understanding of the codebase. The identified API calls, localStorage usage, authentication flow, and backend endpoints are being checked against the actual source files before making changes.
+
+**Outcome:**
+
+This activity helped me understand the existing application architecture, identify areas requiring further investigation, and plan the next development steps without making unnecessary changes to the codebase.
+
+**Screenshots:**
+
+The screenshots documenting this activity are stored in:
+
+```text
+documentation/code0-activity-1/
+```
+
+The screenshots include:
+
+1. Code0 model selection.
+2. Repository analysis prompt.
+3. Folder structure explanation.
+4. Frontend-backend integration findings.
+
+### Future Code0 Activities
+
+Further Code0 activities will document:
+
+- Investigation and verification of frontend-backend integration.
+- Identification and resolution of application issues.
+- Validation and error-handling improvements.
+- Testing and verification of application functionality.
+
+## Assignment Information
+
+This project is being prepared as part of the Software Developer Intern practical assignment for Frigga Cloud Labs.
+
+The project demonstrates the use of the MERN stack, application architecture
