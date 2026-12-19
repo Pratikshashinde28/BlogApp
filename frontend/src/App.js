@@ -49,7 +49,7 @@ function App() {
           />
 
           <Route
-            path="/edit"
+            path="/edit-blog/:blogId"
             element={
               <ProtectedRoute>
                 <EditBlog />
