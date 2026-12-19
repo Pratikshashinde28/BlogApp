@@ -1,58 +1,77 @@
-# Blogs Application
+# Blog Application – MERN Stack
 
-A full-stack MERN Blog Application that allows users to register, log in, browse blog posts, create and manage their own posts, interact with other posts, and manage their profile.
+## 1. Project Overview
 
-## Project Overview
+The Blog Application is a web-based platform developed using the MERN stack. It is designed to allow users to create, read, update, and delete blog posts. It also includes user authentication and additional blog interaction features.
 
-The Blogs Application is developed using the MERN stack (MongoDB, Express.js, React.js, and Node.js). It provides a platform for users to manage blog content through a web-based interface and a backend REST API.
+This project demonstrates full-stack development concepts, REST API design, database integration, authentication, frontend development, and the use of modern AI-assisted development tools.
 
-## Tech Stack
+## 2. Technology Stack
 
-| Layer | Technology |
-| --- | --- |
-| Frontend | React.js, React Router, HTML, CSS |
-| Styling | Tailwind CSS |
-| Backend | Node.js, Express.js |
-| Database | MongoDB |
-| ODM | Mongoose |
-| API Communication | Axios |
-| Authentication | JSON Web Tokens (JWT) |
-| Password Security | bcrypt |
-| Version Control | Git and GitHub |
+### Frontend
+- React.js
+- React Router
+- JavaScript
+- HTML5 and CSS3
+- Tailwind CSS
+- Axios
 
-## Project Structure
+### Backend
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JSON Web Token (JWT)
+- bcrypt
+
+### Development Tools
+- Visual Studio Code
+- Git and GitHub
+- Code0 AI Coding Assistant
+- OpenRouter
+
+## 3. Project Structure
 
 ```text
 BlogApp_Project/
+│
 ├── backend/
 │   ├── controllers/
 │   │   ├── authController.js
 │   │   └── blogController.js
+│   │
 │   ├── middleware/
 │   │   └── authMiddleware.js
+│   │
 │   ├── models/
 │   │   ├── Blog.js
 │   │   ├── Profile.js
 │   │   └── User.js
+│   │
 │   ├── routes/
 │   │   ├── authRoutes.js
 │   │   └── blogRoutes.js
+│   │
 │   ├── utils/
 │   │   └── generateTokens.js
+│   │
 │   ├── server.js
-│   └── package.json
+│   ├── package.json
+│   └── .env
 │
 ├── frontend/
 │   ├── public/
 │   ├── src/
 │   │   ├── api/
 │   │   │   └── api.js
+│   │   │
 │   │   ├── components/
 │   │   │   ├── AddComment.js
 │   │   │   ├── BlogCard.js
 │   │   │   ├── Footer.js
 │   │   │   ├── Navbar.js
 │   │   │   └── ProtectedRoute.js
+│   │   │
 │   │   ├── pages/
 │   │   │   ├── AllBlogs.js
 │   │   │   ├── Auth.js
@@ -62,275 +81,223 @@ BlogApp_Project/
 │   │   │   ├── Login.js
 │   │   │   ├── Profile.js
 │   │   │   └── Register.js
+│   │   │
 │   │   ├── App.js
 │   │   ├── App.css
 │   │   ├── index.css
 │   │   └── index.js
+│   │
 │   └── package.json
 │
 ├── documentation/
-│   └── code0-activity-1/
+│   ├── code0-activity-1/
+│   ├── code0-activity-2/
+│   └── code0-activity-3/
 │
 ├── .gitignore
 └── README.md
 ```
 
-## Features
-
-### 1. Authentication and User Interface
+## 4. Main Features
 
 - User registration and login.
-- Login and registration screens.
-- All Blogs screen.
-- Create Blog screen.
-- Edit Blog screen.
-- Protected routes for authenticated users.
-
-### 2. Blog Management
-
-- Create blog posts.
+- User authentication using JWT.
+- Create and publish blog posts.
 - View available blog posts.
-- Edit existing blog posts.
-- Delete blog posts.
+- Edit and delete blog posts.
 - Like and dislike blog posts.
-
-### 3. Authorization and Profile Management
-
-- JWT-based authentication.
-- Password hashing using bcrypt.
-- Backend authentication middleware.
-- Backend ownership checks for blog modifications.
 - User profile management.
-- Logout functionality.
+- Protected frontend routes.
+- REST API-based backend.
+- MongoDB database integration.
 
-**Note:** The frontend and backend integration is still being reviewed. The listed functionality describes the application's implemented structure and intended behavior; each feature should be tested before being considered fully verified.
+*Feature availability and frontend-backend integration should be verified through application testing.*
 
-## Getting Started
+## 5. Installation and Setup
 
 ### Prerequisites
 
-Make sure the following are installed:
+Install the following before running the project:
 
-- Node.js
-- npm
-- MongoDB (local installation or MongoDB Atlas)
+- Node.js and npm
+- MongoDB or MongoDB Atlas account
+- Visual Studio Code
 - Git
-- Visual Studio Code (recommended)
 
-### 1. Clone the Repository
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/Pratikshashinde28/BlogApp.git
 cd BlogApp
 ```
 
-Alternatively, open the existing project folder in VS Code.
-
-### 2. Install Backend Dependencies
-
-Open a terminal in the project root:
+### Step 2: Install Backend Dependencies
 
 ```bash
 cd backend
 npm install
 ```
 
-### 3. Install Frontend Dependencies
+### Step 3: Configure Environment Variables
 
-Open a second terminal from the project root:
-
-```bash
-cd frontend
-npm install
-```
-
-### 4. Configure Environment Variables
-
-Create a `.env` file inside the `backend` folder.
-
-Add the environment variables required by your backend configuration.
-
-Example:
+Create a `.env` file inside the `backend` directory.
 
 ```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
 ```
 
-**Important:**
-- Check the backend source code for the exact environment variable names.
-- Add any required JWT secrets according to the backend implementation.
-- Never upload `.env` files or secret credentials to GitHub.
-- Replace example values with your own configuration.
+Use your own MongoDB connection string. Do not upload your `.env` file or expose credentials in GitHub.
 
-### 5. Start the Backend Server
-
-Open a terminal:
+### Step 4: Start the Backend
 
 ```bash
-cd backend
 npm start
 ```
 
-The backend uses the start script defined in `backend/package.json`.
+The backend is configured to run on:
 
-### 6. Start the Frontend Application
+```text
+http://localhost:5000
+```
+
+### Step 5: Install Frontend Dependencies
 
 Open another terminal:
 
 ```bash
 cd frontend
+npm install
+```
+
+### Step 6: Start the Frontend
+
+```bash
 npm start
 ```
 
-The React development server will start. The browser normally opens at:
+The React application should open at:
 
 ```text
 http://localhost:3000
 ```
 
-The backend API is configured to use:
+## 6. Backend API Endpoints
 
-```text
-http://localhost:5000/api
-```
-
-These URLs depend on your local configuration.
-
-## Application Workflow
-
-1. A new user registers an account.
-2. The user logs in to the application.
-3. The user browses available blog posts.
-4. Authenticated users can create blog posts.
-5. Users can interact with posts through likes and dislikes.
-6. Users can edit or delete their own blog posts, subject to backend authorization.
-7. Users can access their profile and log out.
-
-## Backend API Structure
-
-The backend exposes REST API routes under `/api`.
+Base URL: `http://localhost:5000/api`
 
 ### Authentication Routes
 
-Base URL: `/api/auth`
-
-| Method | Endpoint | Purpose |
-| --- | --- | --- |
-| POST | `/register` | Register a new user |
-| POST | `/login` | Authenticate a user |
-| POST | `/profile` | Create or update profile-related data, depending on controller implementation |
-| POST | `/logout` | Log out a user |
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/auth/register` | Register a user |
+| POST | `/auth/login` | Authenticate a user |
+| POST | `/auth/profile` | Create or update profile |
+| POST | `/auth/logout` | Log out a user |
 
 ### Blog Routes
 
-Base URL: `/api/blogs`
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/blogs` | Retrieve blog posts |
+| POST | `/blogs` | Create a blog post |
+| PUT | `/blogs/:id` | Update a blog post |
+| PATCH | `/blogs/:id` | Partially update a blog post |
+| DELETE | `/blogs/:id` | Delete a blog post |
+| POST | `/blogs/:id/like` | Like a blog post |
+| POST | `/blogs/:id/dislike` | Dislike a blog post |
 
-| Method | Endpoint | Purpose |
-| --- | --- | --- |
-| GET | `/` | Retrieve blog posts |
-| POST | `/` | Create a blog post |
-| PUT | `/:id` | Update a blog post |
-| PATCH | `/:id` | Partially update a blog post |
-| DELETE | `/:id` | Delete a blog post |
-| POST | `/:id/like` | Like a blog post |
-| POST | `/:id/dislike` | Dislike a blog post |
+Protected routes require valid authentication where configured in the backend.
 
-Protected routes require authentication according to the backend route configuration.
+## 7. AI-Assisted Development Using Code0
 
-## Security Considerations
+Code0 was used as an AI coding assistant during the development and review of this project.
 
-- Passwords should be stored as secure hashes rather than plain text.
-- Protected API endpoints should validate authentication tokens.
-- Blog ownership should be checked on the backend before allowing edit or delete operations.
-- Database credentials and JWT secrets should remain in environment variables.
-- Sensitive configuration files must not be committed to GitHub.
+The purpose of using Code0 was to understand the existing codebase, identify integration issues, and assist with improving the application while maintaining control over code changes.
 
-## Testing Checklist
+### Activity 1: Repository Analysis and Project Understanding
 
-The following checklist can be used to verify the application:
+**Objective:** Understand the existing project structure and architecture.
 
-- [ ] Backend connects successfully to MongoDB.
-- [ ] Frontend starts successfully.
-- [ ] User registration works.
-- [ ] User login works.
-- [ ] All Blogs page displays blog posts.
-- [ ] Create Blog functionality works.
-- [ ] Edit Blog functionality works.
-- [ ] Delete Blog functionality works.
-- [ ] Users cannot modify posts belonging to other users.
-- [ ] Like and dislike functionality works.
-- [ ] Profile information is displayed correctly.
-- [ ] Logout works correctly.
-- [ ] Invalid inputs are handled appropriately.
-- [ ] API errors are handled appropriately.
-
-## AI-Assisted Development Documentation
-
-This project uses Code0, a VS Code AI coding assistant, to support repository analysis, code understanding, debugging, and development activities.
-
-AI-generated suggestions are treated as assistance rather than automatically accepted solutions. Relevant code and outputs are independently reviewed and tested before changes are considered complete.
-
-### Activity 1: Repository Architecture and Codebase Analysis
-
-**Objective:**
-
-Understand the existing MERN Blog Application, its project structure, major components, backend architecture, and frontend-backend communication before making code changes.
-
-**Tool Used:**
-
-- Visual Studio Code
-- Code0 Extension
-- OpenRouter AI Provider
-- Code-Zero Agent
-
-**Task Performed:**
-
-I used Code0 to analyze the existing Blog Application repository. I asked it to inspect the project structure and explain how the frontend and backend are organized and how the application works.
-
-**Key Findings:**
-
-1. **Frontend:** The application uses React and React Router to manage pages and navigation.
-2. **Backend:** The application uses Node.js and Express.js to provide REST API endpoints.
-3. **Database:** MongoDB is connected through Mongoose models.
-4. **Authentication:** The backend contains registration, login, password hashing, JWT authentication, and authentication middleware.
-5. **Blog functionality:** The backend contains operations for creating, retrieving, updating, deleting, liking, and disliking blog posts.
-6. **Frontend-backend integration:** The analysis identified potential inconsistencies between API-based communication and browser localStorage usage, including different token storage keys.
-
-**Independent Verification:**
-
-The Code0 analysis provides an initial understanding of the codebase. The identified API calls, localStorage usage, authentication flow, and backend endpoints are being checked against the actual source files before making changes.
+**Activities performed:**
+- Analyzed the complete project folder structure.
+- Identified frontend and backend technologies.
+- Examined React components and pages.
+- Reviewed Express routes, controllers, middleware, and database models.
+- Identified the API communication structure.
+- Examined the overall MERN application architecture.
 
 **Outcome:**
 
-This activity helped me understand the existing application architecture, identify areas requiring further investigation, and plan the next development steps without making unnecessary changes to the codebase.
+Developed an understanding of the existing application structure, its major components, and the responsibilities of the frontend and backend.
 
-**Screenshots:**
+**Documentation:** `documentation/code0-activity-1/`
 
-The screenshots documenting this activity are stored in:
+### Activity 2: Frontend and Backend Integration Audit
 
-```text
-documentation/code0-activity-1/
-```
+**Objective:** Investigate how the React frontend communicates with the Express backend.
 
-The screenshots include:
+**Activities performed:**
+- Examined Axios API configuration.
+- Reviewed authentication and registration flows.
+- Checked frontend API endpoint paths against backend routes.
+- Investigated localStorage usage.
+- Reviewed JWT token handling.
+- Examined protected routes and authentication middleware.
+- Identified potential frontend-backend integration gaps.
 
-1. Code0 model selection.
-2. Repository analysis prompt.
-3. Folder structure explanation.
-4. Frontend-backend integration findings.
+**Outcome:**
 
-### Future Code0 Activities
+The audit highlighted areas requiring further verification, including consistency in token storage, API usage across frontend pages, and matching frontend requests with backend endpoints.
 
-Further Code0 activities will document:
+**Documentation:** `documentation/code0-activity-2/`
 
-- Investigation and verification of frontend-backend integration.
-- Identification and resolution of application issues.
-- Validation and error-handling improvements.
-- Testing and verification of application functionality.
+### Activity 3: Code Improvement and Integration Fixes
 
-## Assignment Information
+**Objective:** Address the issues identified during the integration audit.
 
-This project is being prepared as part of the Software Developer Intern practical assignment for Frigga Cloud Labs.
+**Planned and assisted activities:**
+- Review the proposed integration fixes.
+- Improve consistency in API communication.
+- Align frontend requests with backend endpoints.
+- Review JWT token storage and Authorization headers.
+- Improve error handling and validation.
+- Preserve the existing React and Node.js application structure.
+- Avoid unnecessary dependencies and unrelated code changes.
+- Review proposed changes before accepting them.
 
-The project demonstrates the use of the MERN stack, application architecture
+**Outcome:**
+
+This activity focuses on improving the reliability and consistency of frontend-backend communication. Implemented changes should be documented and verified before being marked as completed.
+
+**Documentation:** `documentation/code0-activity-3/`
+
+## 8. Security Considerations
+
+- Passwords should be stored as secure hashes using bcrypt.
+- Protected backend routes should validate JWT tokens.
+- Sensitive credentials should be stored in environment variables.
+- The `.env` file should not be committed to GitHub.
+- Authentication tokens should be handled consistently.
+- User input should be validated before processing.
+
+## 9. Future Work
+
+- Complete frontend-backend integration verification.
+- Add and execute application tests.
+- Improve validation and error handling.
+- Verify authentication and authorization workflows.
+- Perform a final application review.
+- Document test results and screenshots.
+- Prepare the final GitHub submission.
+
+## 10. Repository
+
+GitHub: https://github.com/Pratikshashinde28/BlogApp
+
+---
+
+**Project:** Blog Application  
+**Architecture:** MERN Stack  
+**Development Approach:** Full-Stack Development with AI-Assisted Code Review  
+**AI Development Tool:** Code0
