@@ -22,7 +22,12 @@ function AllBlogs() {
 
     return savedBlogs.map((blog) => ({
       ...blog,
-      author: blog.author || "User",
+      author:
+          blog.author ||
+          user?.name ||
+          user?.fullName ||
+          user?.username ||
+          "User",
       likes: blog.likes || 0,
       dislikes: blog.dislikes || 0,
       comments: blog.comments || [],
@@ -56,18 +61,79 @@ function AllBlogs() {
 
   // 👍 Dislike buttons update function
   const handleLikeDislike = (blogId, type) => {
-    setBlogs((prev) =>
-      prev.map((b) =>
-        b.id === blogId
-          ? {
-              ...b,
-              likes: type === "like" ? b.likes + 1 : b.likes,
-              dislikes: type === "dislike" ? b.dislikes + 1 : b.dislikes,
-            }
-          : b
-      )
+
+  const userId = user?._id || user?.id || user?.email;
+
+  if (!userId) {
+    alert("Please log in to react to this blog.");
+    return;
+  }
+
+  const currentBlog = blogs.find(
+    (blog) => blog.id === blogId
+  );
+
+  if (!currentBlog) return;
+
+  const previousVote = currentBlog.votes?.[userId] || null;
+
+  // Clicking the same reaction removes it.
+  const newVote = previousVote === type ? null : type;
+
+  const updatedBlogs = blogs.map((blog) => {
+
+    if (blog.id !== blogId) return blog;
+
+    const votes = { ...(blog.votes || {}) };
+
+    if (newVote === null) {
+      delete votes[userId];
+    } else {
+      votes[userId] = newVote;
+    }
+
+    let likes = blog.likes || 0;
+    let dislikes = blog.dislikes || 0;
+
+    // Remove previous reaction
+    if (previousVote === "like") {
+      likes = Math.max(0, likes - 1);
+    }
+
+    if (previousVote === "dislike") {
+      dislikes = Math.max(0, dislikes - 1);
+    }
+
+    // Add new reaction
+    if (newVote === "like") likes++;
+
+    if (newVote === "dislike") dislikes++;
+
+    return {
+      ...blog,
+      likes,
+      dislikes,
+      votes
+    };
+  });
+
+  try {
+    localStorage.setItem(
+      "blogs",
+      JSON.stringify(updatedBlogs)
     );
-  };
+
+    setBlogs(updatedBlogs);
+
+    setSelectedBlog(
+      updatedBlogs.find((blog) => blog.id === blogId)
+    );
+
+  } catch (error) {
+    console.error("Failed to save reaction:", error);
+    alert("Could not update reaction.");
+  }
+};
 
   return (
     <div className="max-w-6xl mx-auto mt-20 px-6">
@@ -104,12 +170,22 @@ function AllBlogs() {
           <p className="text-gray-600 mb-6">
             By <strong>{selectedBlog.author}</strong> • {selectedBlog.createdAt}
           </p>
+          
+           {/* Blog Image */}
+           {selectedBlog.imageUrl && (
+           <img
+              src={selectedBlog.imageUrl}
+              alt={selectedBlog.title}
+              className="w-full h-80 object-cover rounded-xl mb-6"
+          />
+       )}
 
           {/* Blog Content */}
           <p className="text-gray-800 mb-6">{selectedBlog.content}</p>
 
           {/* Like & Dislike */}
           <div className="flex gap-4 items-center mb-6">
+
             <button
               className="flex items-center gap-1 px-3 py-1 bg-gray-200 rounded-lg hover:bg-gray-300 transition"
               onClick={() => handleLikeDislike(selectedBlog.id, "like")}

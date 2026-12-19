@@ -9,28 +9,64 @@ function CreateBlog() {
   const [tags, setTags] = useState("");
   const [image, setImage] = useState(null);
 
- const handlePublish = (e) => {
+ const handlePublish = async (e) => {
   e.preventDefault();
 
-  const newBlog = {
-    id: Date.now(),
-    title: title,
-    content: content,
-    category: category,
-    tags: tags.split(",").map(tag => tag.trim()),
-    createdAt: new Date().toISOString()
-  };
-
   try {
+    let imageUrl = null;
+
+    if (image) {
+      if (!image.type.startsWith("image/")) {
+        alert("Please select an image.");
+        return;
+      }
+
+      if (image.size > 1024 * 1024) {
+        alert("Please select an image smaller than 1 MB.");
+        return;
+      }
+
+      imageUrl = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+
+        reader.readAsDataURL(image);
+      });
+    }
+
+    const currentUser = JSON.parse(
+      localStorage.getItem("currentUser") || "null"
+    );
+    const authorName =
+      currentUser?.name ||
+      currentUser?.fullName ||
+      currentUser?.username ||
+      "User";
+
+    const newBlog = {
+      id: Date.now(),
+      title,
+      content,
+      category,
+      tags: tags.split(",").map(tag => tag.trim()),
+      imageUrl,
+      author: authorName,
+      likes: 0,
+      dislikes: 0,
+      votes: {},
+      comments: [],
+      createdAt: new Date().toISOString()
+    };
+
     const existingBlogs = JSON.parse(
       localStorage.getItem("blogs") || "[]"
     );
 
-    existingBlogs.push(newBlog);
-
     localStorage.setItem(
       "blogs",
-      JSON.stringify(existingBlogs)
+      JSON.stringify([...existingBlogs, newBlog])
     );
 
     alert("Blog published successfully!");
@@ -42,7 +78,7 @@ function CreateBlog() {
     setImage(null);
 
   } catch (error) {
-    console.error("Error saving blog:", error);
+    console.error(error);
     alert("Failed to save blog.");
   }
 };
